@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(ResolumePDFSource LANGUAGES C CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -11,8 +11,22 @@ endif()
 
 include(FetchContent)
 
-# Fetch the official Resolume FFGL 2.2 SDK automatically (no manual download needed).
-# You can also override this with -DFFGL_SDK_DIR=C:/path/to/ffgl
+# 1. Fetch static GLEW (required by Resolume FFGL 2.2 SDK) so the output stays a single DLL.
+set(glew-cmake_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(glew-cmake_BUILD_STATIC ON CACHE BOOL "" FORCE)
+set(ONLY_LIBS ON CACHE BOOL "" FORCE)
+
+message(STATUS "Fetching GLEW (static) from GitHub...")
+FetchContent_Declare(
+    glew
+    GIT_REPOSITORY https://github.com/Perlmint/glew-cmake.git
+    GIT_TAG        master
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(glew)
+
+# 2. Fetch the official Resolume FFGL 2.2 SDK automatically (no manual download needed).
+#    You can also override this with -DFFGL_SDK_DIR=C:/path/to/ffgl
 set(FFGL_SDK_DIR "" CACHE PATH "Optional local path to a clone of resolume/ffgl")
 
 if(FFGL_SDK_DIR AND EXISTS "${FFGL_SDK_DIR}/source/lib/FFGLSDK.h")
@@ -35,7 +49,6 @@ endif()
 file(GLOB FFGL_CORE_SOURCES
     "${FFGL_ROOT}/source/lib/ffgl/*.cpp"
     "${FFGL_ROOT}/source/lib/ffglex/*.cpp"
-    "${FFGL_ROOT}/source/lib/glsdk_0_5_2/glload/source/*.c"
 )
 
 add_library(PDFSource SHARED
@@ -46,15 +59,12 @@ add_library(PDFSource SHARED
     ${FFGL_CORE_SOURCES}
 )
 
-# Make sure gl_load C files are found properly if glload uses .c
-set_source_files_properties(${FFGL_CORE_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
-
 target_include_directories(PDFSource PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
     "${FFGL_ROOT}/source/lib"
     "${FFGL_ROOT}/source/lib/ffgl"
     "${FFGL_ROOT}/source/lib/ffglex"
-    "${FFGL_ROOT}/source/lib/glsdk_0_5_2/glload/include"
+    "${glew_SOURCE_DIR}/include"
 )
 
 target_compile_definitions(PDFSource PRIVATE
@@ -63,6 +73,7 @@ target_compile_definitions(PDFSource PRIVATE
     UNICODE
     _UNICODE
     _CRT_SECURE_NO_WARNINGS
+    GLEW_STATIC
 )
 
 if(MSVC)
@@ -71,15 +82,14 @@ if(MSVC)
         /MP
         /permissive-
         /Zc:__cplusplus
-        /await
         /bigobj
         /utf-8
     )
-    # Statically link CRT or keep dynamic? Dynamic (/MD) matches Resolume and WindowsApp.
     set_property(TARGET PDFSource PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 endif()
 
 target_link_libraries(PDFSource PRIVATE
+    libglew_static
     opengl32
     comdlg32
     shell32
