@@ -1,0 +1,29 @@
+name: Build Windows FFGL Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build Release DLL
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload PDFSource.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDFSource-Windows-x64
+          path: build/bin/Release/PDFSource.dll
+          if-no-files-found: error
