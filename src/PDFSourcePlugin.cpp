@@ -144,22 +144,22 @@ PDFSourcePlugin::PDFSourcePlugin()
 
     // File controls
     SetParamInfo(PARAM_PDF_PATH, "PDF Path", FF_TYPE_TEXT, "");
-    SetParamInfof(PARAM_BROWSE, "Browse PDF", FF_TYPE_EVENT, 0.0f);
-    SetParamInfof(PARAM_RELOAD, "Reload", FF_TYPE_EVENT, 0.0f);
+    SetParamInfo(PARAM_BROWSE, "Browse PDF", FF_TYPE_EVENT, 0.0f);
+    SetParamInfo(PARAM_RELOAD, "Reload", FF_TYPE_EVENT, 0.0f);
 
     // Page navigation
-    SetParamInfof(PARAM_PAGE, "Page", FF_TYPE_INTEGER, 1.0f);
+    SetParamInfo(PARAM_PAGE, "Page", FF_TYPE_INTEGER, 1.0f);
     SetParamRange(PARAM_PAGE, 1.0f, 500.0f);
-    SetParamInfof(PARAM_PREV_PAGE, "Prev Page", FF_TYPE_EVENT, 0.0f);
-    SetParamInfof(PARAM_NEXT_PAGE, "Next Page", FF_TYPE_EVENT, 0.0f);
-    SetParamInfof(PARAM_LOOP, "Loop", FF_TYPE_BOOLEAN, 1.0f);
+    SetParamInfo(PARAM_PREV_PAGE, "Prev Page", FF_TYPE_EVENT, 0.0f);
+    SetParamInfo(PARAM_NEXT_PAGE, "Next Page", FF_TYPE_EVENT, 0.0f);
+    SetParamInfo(PARAM_LOOP, "Loop", FF_TYPE_BOOLEAN, 1.0f);
     SetParamInfo(PARAM_STATUS, "Status", FF_TYPE_TEXT, "No PDF loaded");
 
     // Auto-play & transitions
-    SetParamInfof(PARAM_AUTO_PLAY, "Auto Play", FF_TYPE_BOOLEAN, 0.0f);
-    SetParamInfof(PARAM_INTERVAL, "Interval (s)", FF_TYPE_STANDARD, 0.075f);
+    SetParamInfo(PARAM_AUTO_PLAY, "Auto Play", FF_TYPE_BOOLEAN, 0.0f);
+    SetParamInfo(PARAM_INTERVAL, "Interval (s)", FF_TYPE_STANDARD, 0.075f);
     SetParamRange(PARAM_INTERVAL, 0.5f, 60.0f);
-    SetParamInfof(PARAM_FADE_TIME, "Fade Time (s)", FF_TYPE_STANDARD, 0.1f);
+    SetParamInfo(PARAM_FADE_TIME, "Fade Time (s)", FF_TYPE_STANDARD, 0.1f);
     SetParamRange(PARAM_FADE_TIME, 0.0f, 5.0f);
 
     // Layout & scaling
@@ -168,18 +168,18 @@ PDFSourcePlugin::PDFSourcePlugin()
     SetParamElementInfo(PARAM_SCALE_MODE, 1, "Fill", 1.0f);
     SetParamElementInfo(PARAM_SCALE_MODE, 2, "Stretch", 2.0f);
 
-    SetParamInfof(PARAM_ZOOM, "Zoom", FF_TYPE_STANDARD, 0.18f);
+    SetParamInfo(PARAM_ZOOM, "Zoom", FF_TYPE_STANDARD, 0.18f);
     SetParamRange(PARAM_ZOOM, 0.1f, 5.0f);
-    SetParamInfof(PARAM_PAN_X, "Pan X", FF_TYPE_STANDARD, 0.5f);
+    SetParamInfo(PARAM_PAN_X, "Pan X", FF_TYPE_STANDARD, 0.5f);
     SetParamRange(PARAM_PAN_X, -1.0f, 1.0f);
-    SetParamInfof(PARAM_PAN_Y, "Pan Y", FF_TYPE_STANDARD, 0.5f);
+    SetParamInfo(PARAM_PAN_Y, "Pan Y", FF_TYPE_STANDARD, 0.5f);
     SetParamRange(PARAM_PAN_Y, -1.0f, 1.0f);
 
     // Background & quality
-    SetParamInfof(PARAM_TRANSPARENT_BG, "Transparent BG", FF_TYPE_BOOLEAN, 0.0f);
-    SetParamInfof(PARAM_BG_R, "BG Red", FF_TYPE_RED, 1.0f);
-    SetParamInfof(PARAM_BG_G, "BG Green", FF_TYPE_GREEN, 1.0f);
-    SetParamInfof(PARAM_BG_B, "BG Blue", FF_TYPE_BLUE, 1.0f);
+    SetParamInfo(PARAM_TRANSPARENT_BG, "Transparent BG", FF_TYPE_BOOLEAN, 0.0f);
+    SetParamInfo(PARAM_BG_R, "BG Red", FF_TYPE_RED, 1.0f);
+    SetParamInfo(PARAM_BG_G, "BG Green", FF_TYPE_GREEN, 1.0f);
+    SetParamInfo(PARAM_BG_B, "BG Blue", FF_TYPE_BLUE, 1.0f);
 
     SetOptionParamInfo(PARAM_QUALITY, "Quality", 3, 0.0f);
     SetParamElementInfo(PARAM_QUALITY, 0, "1080p", 0.0f);
