@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(ResolumePDFSource LANGUAGES CXX)
+project(ResolumePDFSource LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,6 +24,7 @@ else()
         GIT_REPOSITORY https://github.com/resolume/ffgl.git
         GIT_TAG        master
         GIT_SHALLOW    TRUE
+        SOURCE_SUBDIR  _skip_ffgl_cmakelists
     )
     FetchContent_MakeAvailable(resolume_ffgl)
     set(FFGL_ROOT "${resolume_ffgl_SOURCE_DIR}")
